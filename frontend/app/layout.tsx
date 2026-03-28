@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Geist, Geist_Mono, Noto_Sans_Lao } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/nav";
 import BottomNav from "@/components/bottom-nav";
+import Providers from "@/components/providers";
+import type { Locale } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,24 +24,29 @@ const notoSansLao = Noto_Sans_Lao({
 });
 
 export const metadata: Metadata = {
-  title: "BRT Vientiane",
-  description: "Bus Rapid Transit information for Vientiane, Laos",
+  title: "BRT Vientiane | BRT ວຽງຈັນ",
+  description: "Bus Rapid Transit information for Vientiane, Laos | ຂໍ້ມູນລົດເມ BRT ສຳລັບນະຄອຫຼວງວຽງຈັນ",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const locale = (cookieStore.get("locale")?.value as Locale) || "lo";
+
   return (
     <html
-      lang="en"
+      lang={locale === "lo" ? "lo" : "en"}
       className={`${geistSans.variable} ${geistMono.variable} ${notoSansLao.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Nav />
-        <main className="flex-1 pb-16 sm:pb-0">{children}</main>
-        <BottomNav />
+        <Providers locale={locale}>
+          <Nav />
+          <main className="flex-1 pb-16 sm:pb-0">{children}</main>
+          <BottomNav />
+        </Providers>
       </body>
     </html>
   );

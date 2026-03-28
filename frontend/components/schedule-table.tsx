@@ -1,4 +1,7 @@
+"use client";
+
 import { Schedule } from "@/lib/types";
+import { useTranslation } from "@/lib/i18n";
 
 interface ScheduleTableProps {
   schedules: Schedule[];
@@ -6,15 +9,15 @@ interface ScheduleTableProps {
 }
 
 export default function ScheduleTable({ schedules, direction }: ScheduleTableProps) {
-  // If direction is provided, schedules are already filtered
-  // If not, show both directions (legacy behavior)
+  const { t } = useTranslation();
+
   if (!direction) {
     const northbound = schedules.filter((s) => s.direction === "northbound");
     const southbound = schedules.filter((s) => s.direction === "southbound");
     return (
       <div className="space-y-8">
-        <DirectionSection title="Northbound (Talat Sao \u2192 Dongdok)" schedules={northbound} />
-        <DirectionSection title="Southbound (Dongdok \u2192 Talat Sao)" schedules={southbound} />
+        <DirectionSection title={t.schedulePage.northbound} schedules={northbound} />
+        <DirectionSection title={t.schedulePage.southbound} schedules={southbound} />
       </div>
     );
   }
@@ -23,11 +26,13 @@ export default function ScheduleTable({ schedules, direction }: ScheduleTablePro
 }
 
 function DirectionSection({ title, schedules }: { title?: string; schedules: Schedule[] }) {
+  const { t } = useTranslation();
+
   if (schedules.length === 0) {
     return (
       <div>
         {title && <h3 className="mb-3 text-lg font-semibold text-stone-900 dark:text-stone-50">{title}</h3>}
-        <p className="text-sm text-stone-500">No schedule data available.</p>
+        <p className="text-sm text-stone-500">{t.schedulePage.noData}</p>
       </div>
     );
   }
@@ -55,14 +60,14 @@ function DirectionSection({ title, schedules }: { title?: string; schedules: Sch
                       : "bg-sky-200 text-sky-800 dark:bg-sky-800 dark:text-sky-200"
                   }`}
                 >
-                  {isPeak ? "Peak" : "Off-peak"}
+                  {isPeak ? t.common.peak : t.common.offPeak}
                 </span>
                 <span className="text-sm text-stone-700 dark:text-stone-300">
                   {s.start_time} – {s.end_time}
                 </span>
               </div>
               <span className="text-sm font-semibold text-stone-900 dark:text-stone-100">
-                Every {s.frequency_min} min
+                {t.common.everyMin(s.frequency_min)}
               </span>
             </div>
           );

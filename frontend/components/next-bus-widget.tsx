@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Schedule } from "@/lib/types";
+import { useTranslation } from "@/lib/i18n";
 
 interface NextBusWidgetProps {
   schedules: Schedule[];
@@ -39,6 +40,7 @@ function getCurrentPeriod(
 }
 
 export default function NextBusWidget({ schedules, compact }: NextBusWidgetProps) {
+  const { t } = useTranslation();
   const [direction, setDirection] = useState<"northbound" | "southbound">("northbound");
   const [current, setCurrent] = useState<{
     schedule: Schedule;
@@ -79,7 +81,7 @@ export default function NextBusWidget({ schedules, compact }: NextBusWidgetProps
               : "text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-300"
           }`}
         >
-          To Dongdok
+          {t.common.toDongdok}
         </button>
         <button
           onClick={() => setDirection("southbound")}
@@ -89,7 +91,7 @@ export default function NextBusWidget({ schedules, compact }: NextBusWidgetProps
               : "text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-300"
           }`}
         >
-          To Talat Sao
+          {t.common.toTalatSao}
         </button>
       </div>
 
@@ -112,14 +114,14 @@ export default function NextBusWidget({ schedules, compact }: NextBusWidgetProps
                     ? "text-amber-800 dark:text-amber-200"
                     : "text-sky-800 dark:text-sky-200"
                 }`}>
-                  ~{current.minutesUntilNext} min
+                  ~{current.minutesUntilNext} {t.common.min}
                 </p>
                 <p className={`mt-0.5 text-sm ${
                   isPeak
                     ? "text-amber-700/80 dark:text-amber-300/80"
                     : "text-sky-700/80 dark:text-sky-300/80"
                 }`}>
-                  {isPeak ? "Peak" : "Off-peak"} — every {current.schedule.frequency_min} min
+                  {isPeak ? t.common.peak : t.common.offPeak} — {t.common.everyMin(current.schedule.frequency_min)}
                   {!compact && (
                     <span className="hidden sm:inline"> ({current.schedule.start_time} – {current.schedule.end_time})</span>
                   )}
@@ -131,7 +133,7 @@ export default function NextBusWidget({ schedules, compact }: NextBusWidgetProps
                 ? "bg-amber-200 text-amber-800 dark:bg-amber-800 dark:text-amber-200"
                 : "bg-sky-200 text-sky-800 dark:bg-sky-800 dark:text-sky-200"
             }`}>
-              {isPeak ? "Peak" : "Off-peak"}
+              {isPeak ? t.common.peak : t.common.offPeak}
             </span>
           </div>
         ) : (
@@ -140,8 +142,8 @@ export default function NextBusWidget({ schedules, compact }: NextBusWidgetProps
               <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
             </svg>
             <div>
-              <p className="font-semibold text-stone-700 dark:text-stone-300">Service closed</p>
-              <p className="text-sm text-stone-500 dark:text-stone-400">Next service at 6:00 AM</p>
+              <p className="font-semibold text-stone-700 dark:text-stone-300">{t.common.serviceClosed}</p>
+              <p className="text-sm text-stone-500 dark:text-stone-400">{t.common.nextServiceAt}</p>
             </div>
           </div>
         )}

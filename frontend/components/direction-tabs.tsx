@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Schedule } from "@/lib/types";
+import { useTranslation } from "@/lib/i18n";
 import ScheduleTable from "./schedule-table";
 
 interface DirectionTabsProps {
@@ -10,6 +11,7 @@ interface DirectionTabsProps {
 
 export default function DirectionTabs({ schedules }: DirectionTabsProps) {
   const [direction, setDirection] = useState<"northbound" | "southbound">("northbound");
+  const { t } = useTranslation();
 
   const filtered = schedules.filter((s) => s.direction === direction);
 
@@ -25,7 +27,7 @@ export default function DirectionTabs({ schedules }: DirectionTabsProps) {
               : "text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-300"
           }`}
         >
-          To Dongdok
+          {t.common.toDongdok}
         </button>
         <button
           onClick={() => setDirection("southbound")}
@@ -35,7 +37,7 @@ export default function DirectionTabs({ schedules }: DirectionTabsProps) {
               : "text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-300"
           }`}
         >
-          To Talat Sao
+          {t.common.toTalatSao}
         </button>
       </div>
 
