@@ -6,7 +6,8 @@
 
 ## Tech Stack
 
-- **Frontend:** Flutter (mobile app)
+- **Mobile Frontend:** Flutter (mobile app)
+- **Web Frontend:** Next.js + React (web application)
 - **Backend:** Golang
 - **Database:** PostgreSQL
 
