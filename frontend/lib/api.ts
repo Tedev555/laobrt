@@ -1,4 +1,4 @@
-import { Station, Schedule } from "./types";
+import { Station, Schedule, SystemInfo, FeederRoute } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
@@ -23,5 +23,21 @@ export async function getSchedules(): Promise<Schedule[]> {
     next: { revalidate: 3600 },
   });
   if (!res.ok) throw new Error("Failed to fetch schedules");
+  return res.json();
+}
+
+export async function getSystemInfo(): Promise<SystemInfo> {
+  const res = await fetch(`${API_BASE}/api/system-info`, {
+    next: { revalidate: 3600 },
+  });
+  if (!res.ok) throw new Error("Failed to fetch system info");
+  return res.json();
+}
+
+export async function getFeederRoutes(): Promise<FeederRoute[]> {
+  const res = await fetch(`${API_BASE}/api/feeder-routes`, {
+    next: { revalidate: 3600 },
+  });
+  if (!res.ok) throw new Error("Failed to fetch feeder routes");
   return res.json();
 }

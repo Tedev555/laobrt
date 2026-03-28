@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/mbteamlead/laobrt/backend/internal/model"
@@ -16,8 +17,32 @@ func NewScheduleRepository(pool *pgxpool.Pool) *ScheduleRepository {
 }
 
 func (r *ScheduleRepository) List(ctx context.Context) ([]model.Schedule, error) {
-	rows, err := r.pool.Query(ctx,
-		"SELECT id, direction, period, start_time::text, end_time::text, frequency_min FROM schedules ORDER BY direction, start_time")
+	return r.ListFiltered(ctx, "", "")
+}
+
+func (r *ScheduleRepository) ListFiltered(ctx context.Context, direction, period string) ([]model.Schedule, error) {
+	query := "SELECT id, direction, period, start_time::text, end_time::text, frequency_min FROM schedules"
+	args := make([]any, 0)
+	conditions := make([]string, 0)
+
+	if direction != "" {
+		args = append(args, direction)
+		conditions = append(conditions, "direction = $"+fmt.Sprintf("%d", len(args)))
+	}
+	if period != "" {
+		args = append(args, period)
+		conditions = append(conditions, "period = $"+fmt.Sprintf("%d", len(args)))
+	}
+
+	if len(conditions) > 0 {
+		query += " WHERE " + conditions[0]
+		for _, c := range conditions[1:] {
+			query += " AND " + c
+		}
+	}
+	query += " ORDER BY direction, start_time"
+
+	rows, err := r.pool.Query(ctx, query, args...)
 	if err != nil {
 		return nil, err
 	}

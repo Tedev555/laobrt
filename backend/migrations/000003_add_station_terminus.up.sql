@@ -1,0 +1,1 @@
+ALTER TABLE stations ADD COLUMN is_terminus BOOLEAN NOT NULL DEFAULT false;

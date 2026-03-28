@@ -16,7 +16,10 @@ func NewScheduleHandler(repo *repository.ScheduleRepository) *ScheduleHandler {
 }
 
 func (h *ScheduleHandler) List(w http.ResponseWriter, r *http.Request) {
-	schedules, err := h.repo.List(r.Context())
+	direction := r.URL.Query().Get("direction")
+	period := r.URL.Query().Get("period")
+
+	schedules, err := h.repo.ListFiltered(r.Context(), direction, period)
 	if err != nil {
 		http.Error(w, "failed to fetch schedules", http.StatusInternalServerError)
 		return

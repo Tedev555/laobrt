@@ -17,7 +17,7 @@ func NewStationRepository(pool *pgxpool.Pool) *StationRepository {
 
 func (r *StationRepository) List(ctx context.Context) ([]model.Station, error) {
 	rows, err := r.pool.Query(ctx,
-		"SELECT id, name, name_lo, latitude, longitude, landmarks, route_order FROM stations ORDER BY route_order")
+		"SELECT id, name, name_lo, latitude, longitude, landmarks, route_order, is_terminus FROM stations ORDER BY route_order")
 	if err != nil {
 		return nil, err
 	}
@@ -26,7 +26,7 @@ func (r *StationRepository) List(ctx context.Context) ([]model.Station, error) {
 	stations := make([]model.Station, 0)
 	for rows.Next() {
 		var s model.Station
-		if err := rows.Scan(&s.ID, &s.Name, &s.NameLo, &s.Latitude, &s.Longitude, &s.Landmarks, &s.RouteOrder); err != nil {
+		if err := rows.Scan(&s.ID, &s.Name, &s.NameLo, &s.Latitude, &s.Longitude, &s.Landmarks, &s.RouteOrder, &s.IsTerminus); err != nil {
 			return nil, err
 		}
 		stations = append(stations, s)
@@ -37,8 +37,8 @@ func (r *StationRepository) List(ctx context.Context) ([]model.Station, error) {
 func (r *StationRepository) GetByID(ctx context.Context, id int) (*model.Station, error) {
 	var s model.Station
 	err := r.pool.QueryRow(ctx,
-		"SELECT id, name, name_lo, latitude, longitude, landmarks, route_order FROM stations WHERE id = $1", id).
-		Scan(&s.ID, &s.Name, &s.NameLo, &s.Latitude, &s.Longitude, &s.Landmarks, &s.RouteOrder)
+		"SELECT id, name, name_lo, latitude, longitude, landmarks, route_order, is_terminus FROM stations WHERE id = $1", id).
+		Scan(&s.ID, &s.Name, &s.NameLo, &s.Latitude, &s.Longitude, &s.Landmarks, &s.RouteOrder, &s.IsTerminus)
 	if err != nil {
 		return nil, err
 	}

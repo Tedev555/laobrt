@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI Agent when working with code in this repository.
 
 ## Project
 
@@ -31,6 +31,7 @@ cd frontend && npm run lint     # ESLint
 ## Environment
 
 Copy `.env.example` to `.env` (root and frontend). Defaults:
+
 - `DATABASE_URL=postgres://brt:brt_dev_password@localhost:5435/brt_vientiane`
 - `BACKEND_PORT=8080`
 - `NEXT_PUBLIC_API_URL=http://localhost:8080`

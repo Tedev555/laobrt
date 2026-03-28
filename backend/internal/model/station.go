@@ -8,4 +8,5 @@ type Station struct {
 	Longitude  float64  `json:"longitude"`
 	Landmarks  *string  `json:"landmarks"`
 	RouteOrder int      `json:"route_order"`
+	IsTerminus bool     `json:"is_terminus"`
 }

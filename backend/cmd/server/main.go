@@ -29,16 +29,23 @@ func main() {
 
 	stationRepo := repository.NewStationRepository(pool)
 	scheduleRepo := repository.NewScheduleRepository(pool)
+	systemInfoRepo := repository.NewSystemInfoRepository(pool)
+	feederRouteRepo := repository.NewFeederRouteRepository(pool)
 
 	healthH := handler.NewHealthHandler()
 	stationH := handler.NewStationHandler(stationRepo)
 	scheduleH := handler.NewScheduleHandler(scheduleRepo)
+	systemInfoH := handler.NewSystemInfoHandler(systemInfoRepo)
+	feederRouteH := handler.NewFeederRouteHandler(feederRouteRepo)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", healthH.Health)
 	mux.HandleFunc("GET /api/stations", stationH.List)
 	mux.HandleFunc("GET /api/stations/{id}", stationH.GetByID)
 	mux.HandleFunc("GET /api/schedules", scheduleH.List)
+	mux.HandleFunc("GET /api/system-info", systemInfoH.GetAll)
+	mux.HandleFunc("GET /api/system-info/{key}", systemInfoH.GetByKey)
+	mux.HandleFunc("GET /api/feeder-routes", feederRouteH.List)
 
 	server := &http.Server{
 		Addr:         ":" + cfg.Port,
