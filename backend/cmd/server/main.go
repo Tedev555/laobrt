@@ -31,12 +31,14 @@ func main() {
 	scheduleRepo := repository.NewScheduleRepository(pool)
 	systemInfoRepo := repository.NewSystemInfoRepository(pool)
 	feederRouteRepo := repository.NewFeederRouteRepository(pool)
+	driverRepo := repository.NewDriverRepository(pool)
 
 	healthH := handler.NewHealthHandler()
 	stationH := handler.NewStationHandler(stationRepo)
 	scheduleH := handler.NewScheduleHandler(scheduleRepo)
 	systemInfoH := handler.NewSystemInfoHandler(systemInfoRepo)
 	feederRouteH := handler.NewFeederRouteHandler(feederRouteRepo)
+	driverH := handler.NewDriverHandler(driverRepo)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", healthH.Health)
@@ -46,6 +48,13 @@ func main() {
 	mux.HandleFunc("GET /api/system-info", systemInfoH.GetAll)
 	mux.HandleFunc("GET /api/system-info/{key}", systemInfoH.GetByKey)
 	mux.HandleFunc("GET /api/feeder-routes", feederRouteH.List)
+	mux.HandleFunc("POST /api/drivers", driverH.Register)
+	mux.HandleFunc("GET /api/drivers/{id}", driverH.GetByID)
+	mux.HandleFunc("PATCH /api/drivers/{id}/availability", driverH.ToggleAvailability)
+	mux.HandleFunc("POST /api/drivers/{id}/routes", driverH.CreateRoute)
+	mux.HandleFunc("GET /api/drivers/{id}/routes", driverH.GetRoutes)
+	mux.HandleFunc("POST /api/drivers/{id}/schedules", driverH.CreateSchedule)
+	mux.HandleFunc("GET /api/drivers/{id}/schedules", driverH.GetSchedules)
 
 	server := &http.Server{
 		Addr:         ":" + cfg.Port,
@@ -78,7 +87,7 @@ func corsMiddleware(origin string) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
-			w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 			if r.Method == http.MethodOptions {
 				w.WriteHeader(http.StatusNoContent)

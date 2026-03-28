@@ -33,6 +33,40 @@ body {
   font-family: var(--font-sans), var(--font-lao), system-ui, sans-serif;
 }
 
+/* Form inputs */
+.form-input {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #d6d3d1;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #1c1917;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus {
+  border-color: #0C6B3E;
+  box-shadow: 0 0 0 1px #0C6B3E;
+}
+
+@media (prefers-color-scheme: dark) {
+  .form-input {
+    border-color: #a8a29e;
+    background: #44403c;
+    color: #fafaf9;
+  }
+  .form-input::placeholder {
+    color: #a8a29e;
+  }
+  .form-input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 1px #34d399;
+  }
+}
+
 /* Safe area for bottom nav on notched phones */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   .safe-bottom {

@@ -12,6 +12,7 @@ export const dictionaries = {
       stations: "ສະຖານີ",
       schedule: "ຕາຕະລາງ",
       routes: "ເສັ້ນທາງ",
+      drive: "ຂັບລົດ",
       about: "ກ່ຽວກັບ",
     },
 
@@ -110,6 +111,54 @@ export const dictionaries = {
       daily: "ປະຈຳວັນ",
     },
 
+    // Drive page
+    drivePage: {
+      title: "ລົງທະບຽນເປັນຄົນຂັບ",
+      subtitle: "ແບ່ງປັນການເດີນທາງ, ເຊື່ອມຕໍ່ຜູ້ໂດຍສານກັບ BRT",
+      stepPersonal: "ຂໍ້ມູນສ່ວນຕົວ",
+      stepVehicle: "ຍານພາຫະນະ",
+      stepRoute: "ເສັ້ນທາງ",
+      stepSchedule: "ຕາຕະລາງ",
+      name: "ຊື່ເຕັມ",
+      phone: "ເບີໂທລະສັບ",
+      phonePlaceholder: "020 XXXX XXXX",
+      idDocType: "ປະເພດເອກະສານ",
+      passport: "ໜັງສືຜ່ານແດນ",
+      nationalId: "ບັດປະຈຳຕົວ",
+      familyBook: "ປຶ້ມສຳມະໂນຄົວ",
+      idDocNumber: "ເລກທີ່ເອກະສານ",
+      vehicleMake: "ຍີ່ຫໍ້",
+      vehicleModel: "ລຸ່ນ",
+      vehicleColor: "ສີ",
+      vehiclePlate: "ປ້າຍທະບຽນ",
+      availableSeats: "ບ່ອນນັ່ງວ່າງ",
+      origin: "ຈຸດເລີ່ມຕົ້ນ",
+      destination: "ຈຸດໝາຍປາຍທາງ",
+      selectStations: "ເລືອກສະຖານີ BRT ຕາມເສັ້ນທາງຂອງທ່ານ",
+      recurring: "ປະຈຳ",
+      oneOff: "ຄັ້ງດຽວ",
+      outbound: "ຂາໄປ",
+      returnTrip: "ຂາກັບ",
+      startTime: "ເວລາເລີ່ມ",
+      endTime: "ເວລາສິ້ນສຸດ",
+      dayOfWeek: "ວັນໃນອາທິດ",
+      date: "ວັນທີ",
+      addSchedule: "ເພີ່ມຕາຕະລາງ",
+      removeSchedule: "ລຶບ",
+      submit: "ລົງທະບຽນ",
+      success: "ລົງທະບຽນສຳເລັດ!",
+      successDetail: "ທ່ານໄດ້ລົງທະບຽນເປັນຄົນຂັບສຳເລັດແລ້ວ.",
+      back: "ກັບຄືນ",
+      next: "ຕໍ່ໄປ",
+      phoneError: "ເບີໂທຕ້ອງເລີ່ມດ້ວຍ 020 ແລະ ມີຢ່າງໜ້ອຍ 10 ຕົວເລກ",
+      requiredError: "ກະລຸນາຕື່ມຂໍ້ມູນນີ້",
+      stationRequired: "ກະລຸນາເລືອກຢ່າງໜ້ອຍ 1 ສະຖານີ",
+      scheduleRequired: "ກະລຸນາເພີ່ມຢ່າງໜ້ອຍ 1 ຕາຕະລາງ",
+      days: ["ອາທິດ", "ຈັນ", "ອັງຄານ", "ພຸດ", "ພະຫັດ", "ສຸກ", "ເສົາ"],
+      submitting: "ກຳລັງລົງທະບຽນ...",
+      errorSubmitting: "ລົງທະບຽນບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.",
+    },
+
     // Shared / components
     common: {
       toDongdok: "ໄປດົງໂດກ",
@@ -133,6 +182,7 @@ export const dictionaries = {
       stations: "Stations",
       schedule: "Schedule",
       routes: "Routes",
+      drive: "Drive",
       about: "About",
     },
 
@@ -226,6 +276,53 @@ export const dictionaries = {
       daily: "daily",
     },
 
+    drivePage: {
+      title: "Become a Driver",
+      subtitle: "Share your commute, connect riders to BRT",
+      stepPersonal: "Personal Info",
+      stepVehicle: "Vehicle",
+      stepRoute: "Route",
+      stepSchedule: "Schedule",
+      name: "Full Name",
+      phone: "Phone Number",
+      phonePlaceholder: "020 XXXX XXXX",
+      idDocType: "ID Document Type",
+      passport: "Passport",
+      nationalId: "National ID",
+      familyBook: "Family Book",
+      idDocNumber: "Document Number",
+      vehicleMake: "Make",
+      vehicleModel: "Model",
+      vehicleColor: "Color",
+      vehiclePlate: "Plate Number",
+      availableSeats: "Available Seats",
+      origin: "Origin",
+      destination: "Destination",
+      selectStations: "Select BRT stations along your route",
+      recurring: "Recurring",
+      oneOff: "One-off Trip",
+      outbound: "Outbound",
+      returnTrip: "Return",
+      startTime: "Start Time",
+      endTime: "End Time",
+      dayOfWeek: "Day of Week",
+      date: "Date",
+      addSchedule: "Add Schedule",
+      removeSchedule: "Remove",
+      submit: "Register as Driver",
+      success: "Registration Complete!",
+      successDetail: "You have been registered as a driver successfully.",
+      back: "Back",
+      next: "Next",
+      phoneError: "Phone must start with 020 and be at least 10 digits",
+      requiredError: "This field is required",
+      stationRequired: "Select at least one station",
+      scheduleRequired: "Add at least one schedule",
+      days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      submitting: "Submitting...",
+      errorSubmitting: "Registration failed. Please try again.",
+    },
+
     common: {
       toDongdok: "To Dongdok",
       toTalatSao: "To Talat Sao",
@@ -244,7 +341,7 @@ export const dictionaries = {
 export type Dictionary = {
   siteTitle: string;
   siteDescription: string;
-  nav: { home: string; stations: string; schedule: string; routes: string; about: string };
+  nav: { home: string; stations: string; schedule: string; routes: string; drive: string; about: string };
   home: {
     title: string; subtitle: string; freeRidesUntil: string;
     freeTrialStarts: (date: string) => string;
@@ -277,6 +374,20 @@ export type Dictionary = {
     via: string; majorRoadsServed: string; projectBackground: string; project: string;
     totalInvestment: string; futureUpgrade: string; supportedBy: string;
     million: string; buses: string; seatsBus: string; meters: string; daily: string;
+  };
+  drivePage: {
+    title: string; subtitle: string;
+    stepPersonal: string; stepVehicle: string; stepRoute: string; stepSchedule: string;
+    name: string; phone: string; phonePlaceholder: string;
+    idDocType: string; passport: string; nationalId: string; familyBook: string; idDocNumber: string;
+    vehicleMake: string; vehicleModel: string; vehicleColor: string; vehiclePlate: string; availableSeats: string;
+    origin: string; destination: string; selectStations: string;
+    recurring: string; oneOff: string; outbound: string; returnTrip: string;
+    startTime: string; endTime: string; dayOfWeek: string; date: string;
+    addSchedule: string; removeSchedule: string;
+    submit: string; success: string; successDetail: string; back: string; next: string;
+    phoneError: string; requiredError: string; stationRequired: string; scheduleRequired: string;
+    days: readonly string[]; submitting: string; errorSubmitting: string;
   };
   common: {
     toDongdok: string; toTalatSao: string; peak: string; offPeak: string;

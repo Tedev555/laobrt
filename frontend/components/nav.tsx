@@ -12,6 +12,7 @@ export default function Nav() {
     { href: "/stations", label: t.nav.stations },
     { href: "/schedule", label: t.nav.schedule },
     { href: "/routes", label: t.nav.routes },
+    { href: "/drive", label: t.nav.drive },
     { href: "/about", label: t.nav.about },
   ];
 
