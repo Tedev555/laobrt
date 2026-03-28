@@ -2,76 +2,71 @@ import { Schedule } from "@/lib/types";
 
 interface ScheduleTableProps {
   schedules: Schedule[];
+  direction?: "northbound" | "southbound";
 }
 
-export default function ScheduleTable({ schedules }: ScheduleTableProps) {
-  const northbound = schedules.filter((s) => s.direction === "northbound");
-  const southbound = schedules.filter((s) => s.direction === "southbound");
+export default function ScheduleTable({ schedules, direction }: ScheduleTableProps) {
+  // If direction is provided, schedules are already filtered
+  // If not, show both directions (legacy behavior)
+  if (!direction) {
+    const northbound = schedules.filter((s) => s.direction === "northbound");
+    const southbound = schedules.filter((s) => s.direction === "southbound");
+    return (
+      <div className="space-y-8">
+        <DirectionSection title="Northbound (Talat Sao \u2192 Dongdok)" schedules={northbound} />
+        <DirectionSection title="Southbound (Dongdok \u2192 Talat Sao)" schedules={southbound} />
+      </div>
+    );
+  }
 
-  return (
-    <div className="space-y-8">
-      <DirectionSection title="Northbound (Talat Sao → Dongdok)" schedules={northbound} />
-      <DirectionSection title="Southbound (Dongdok → Talat Sao)" schedules={southbound} />
-    </div>
-  );
+  return <DirectionSection schedules={schedules} />;
 }
 
-function DirectionSection({ title, schedules }: { title: string; schedules: Schedule[] }) {
+function DirectionSection({ title, schedules }: { title?: string; schedules: Schedule[] }) {
   if (schedules.length === 0) {
     return (
       <div>
-        <h3 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-zinc-50">{title}</h3>
-        <p className="text-sm text-zinc-500">No schedule data available.</p>
+        {title && <h3 className="mb-3 text-lg font-semibold text-stone-900 dark:text-stone-50">{title}</h3>}
+        <p className="text-sm text-stone-500">No schedule data available.</p>
       </div>
     );
   }
 
   return (
     <div>
-      <h3 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-zinc-50">{title}</h3>
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-zinc-200 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
-            <tr>
-              <th className="pb-2 pr-4 font-medium">Period</th>
-              <th className="pb-2 pr-4 font-medium">Time Range</th>
-              <th className="pb-2 font-medium">Frequency</th>
-            </tr>
-          </thead>
-          <tbody className="text-zinc-700 dark:text-zinc-300">
-            {schedules.map((s) => {
-              const isPeak = s.period === "peak";
-              return (
-                <tr
-                  key={s.id}
-                  className={`border-b ${
+      {title && <h3 className="mb-3 text-lg font-semibold text-stone-900 dark:text-stone-50">{title}</h3>}
+      <div className="space-y-3">
+        {schedules.map((s) => {
+          const isPeak = s.period === "peak";
+          return (
+            <div
+              key={s.id}
+              className={`flex items-center justify-between rounded-xl border p-4 ${
+                isPeak
+                  ? "border-amber-200 bg-amber-50/50 dark:border-amber-800/60 dark:bg-amber-950/30"
+                  : "border-sky-200 bg-sky-50/50 dark:border-sky-800/60 dark:bg-sky-950/30"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span
+                  className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
                     isPeak
-                      ? "border-l-2 border-l-amber-400 border-b-zinc-100 dark:border-b-zinc-800"
-                      : "border-l-2 border-l-blue-400 border-b-zinc-100 dark:border-b-zinc-800"
+                      ? "bg-amber-200 text-amber-800 dark:bg-amber-800 dark:text-amber-200"
+                      : "bg-sky-200 text-sky-800 dark:bg-sky-800 dark:text-sky-200"
                   }`}
                 >
-                  <td className="py-2.5 pl-3 pr-4">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
-                        isPeak
-                          ? "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300"
-                          : "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
-                      }`}
-                    >
-                      {isPeak ? "Peak" : "Off-peak"}
-                    </span>
-                  </td>
-                  <td className="py-2.5 pr-4">
-                    {s.start_time} – {s.end_time}
-                  </td>
-                  <td className="py-2.5 font-medium">
-                    Every {s.frequency_min} min
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                  {isPeak ? "Peak" : "Off-peak"}
+                </span>
+                <span className="text-sm text-stone-700 dark:text-stone-300">
+                  {s.start_time} – {s.end_time}
+                </span>
+              </div>
+              <span className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                Every {s.frequency_min} min
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { getSchedules, getSystemInfo } from "@/lib/api";
 import { Schedule, SystemInfo } from "@/lib/types";
-import ScheduleTable from "@/components/schedule-table";
-import NextBusIndicator from "@/components/next-bus-indicator";
+import NextBusWidget from "@/components/next-bus-widget";
+import DirectionTabs from "@/components/direction-tabs";
 
 export default async function SchedulePage() {
   let schedules: Schedule[] = [];
@@ -18,34 +18,30 @@ export default async function SchedulePage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
+      <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-stone-50">
         Schedule
       </h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        Bus frequencies for the Dongdok–Talat Sao corridor.
+      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+        Bus frequencies for the Dongdok–Talat Sao corridor
+        {systemInfo && (
+          <span> — {systemInfo.operating_hours.start}–{systemInfo.operating_hours.end} daily</span>
+        )}
       </p>
 
-      {systemInfo && (
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Service hours: {systemInfo.operating_hours.start} –{" "}
-          {systemInfo.operating_hours.end} daily
-        </p>
-      )}
-
-      <div className="mt-8">
+      <div className="mt-6">
         {error ? (
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-stone-500">
             Unable to load schedules. Make sure the backend is running.
           </p>
         ) : (
           <>
             {schedules.length > 0 && (
-              <div className="mb-8">
-                <NextBusIndicator schedules={schedules} />
+              <div className="mb-6">
+                <NextBusWidget schedules={schedules} compact />
               </div>
             )}
-            <ScheduleTable schedules={schedules} />
+            <DirectionTabs schedules={schedules} />
           </>
         )}
       </div>

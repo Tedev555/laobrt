@@ -26,127 +26,104 @@ export default async function Home() {
     : false;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
+      {/* Trial banner */}
       {systemInfo && (trialActive || trialUpcoming) && (
         <div
-          className={`mb-8 rounded-lg px-5 py-4 ${
+          className={`mb-6 flex items-center gap-3 rounded-xl px-4 py-3 ${
             trialActive
-              ? "bg-emerald-50 border border-emerald-200 dark:bg-emerald-950 dark:border-emerald-800"
-              : "bg-blue-50 border border-blue-200 dark:bg-blue-950 dark:border-blue-800"
+              ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
+              : "bg-sky-50 text-sky-800 dark:bg-sky-950 dark:text-sky-200"
           }`}
         >
-          <p
-            className={`text-sm font-semibold ${
-              trialActive
-                ? "text-emerald-800 dark:text-emerald-200"
-                : "text-blue-800 dark:text-blue-200"
-            }`}
-          >
+          <span className="text-lg">{trialActive ? "\u2713" : "\u2192"}</span>
+          <p className="text-sm font-medium">
             {trialActive
-              ? "Ride for Free — Trial period active until 9 May 2026"
+              ? "Free rides until 9 May 2026"
               : `Free trial starts ${systemInfo.free_trial.start_date}`}
           </p>
-          <p
-            className={`mt-1 text-sm ${
-              trialActive
-                ? "text-emerald-700 dark:text-emerald-300"
-                : "text-blue-700 dark:text-blue-300"
-            }`}
-          >
-            {trialActive
-              ? "All BRT services are free during the trial period. Normal fares begin 10 May 2026."
-              : "Normal fares begin after the trial period ends."}
-          </p>
         </div>
       )}
 
-      <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-        BRT Vientiane
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
-        Bus Rapid Transit information for the Dongdok–Talat Sao corridor.
-      </p>
-
-      {systemInfo && (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              {systemInfo.route_info.length_km} km
-            </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Route length
-            </p>
-          </div>
-          <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              {systemInfo.route_info.total_stations}
-            </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Stations
-            </p>
-          </div>
-          <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              {systemInfo.fleet.total_buses}
-            </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Electric buses
-            </p>
-          </div>
-          <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-            <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-              {systemInfo.operating_hours.start}–{systemInfo.operating_hours.end}
-            </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Operating hours
-            </p>
-          </div>
+      {/* Hero */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50">
+          BRT Vientiane
+        </h1>
+        <p className="mt-1 text-base text-stone-500 dark:text-stone-400" lang="lo">
+          ລົດເມ BRT ວຽງຈັນ
+        </p>
+        <div className="mt-3 flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
+          <span className="flex h-2 w-2 rounded-full bg-brt-green" />
+          <span>Dongdok</span>
+          <span className="flex-1 border-t border-dashed border-stone-300 dark:border-stone-700" />
+          <span>Talat Sao</span>
+          <span className="flex h-2 w-2 rounded-full bg-brt-green" />
         </div>
-      )}
+      </div>
 
+      {/* Next bus widget — primary content */}
       {schedules.length > 0 && (
-        <div className="mt-8">
+        <div className="mb-8">
           <NextBusWidget schedules={schedules} />
         </div>
       )}
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-3">
+      {/* Quick actions */}
+      <div className="flex gap-3 overflow-x-auto pb-2">
         <Link
           href="/stations"
-          className="group rounded-lg border border-zinc-200 p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-stone-700 dark:hover:bg-stone-800"
         >
-          <h2 className="text-xl font-semibold text-zinc-900 group-hover:text-zinc-700 dark:text-zinc-50 dark:group-hover:text-zinc-300">
-            Stations
-          </h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-            View all 19 BRT stations along the corridor with nearby landmarks.
-          </p>
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+          </svg>
+          Find Station
         </Link>
-
         <Link
           href="/schedule"
-          className="group rounded-lg border border-zinc-200 p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-stone-700 dark:hover:bg-stone-800"
         >
-          <h2 className="text-xl font-semibold text-zinc-900 group-hover:text-zinc-700 dark:text-zinc-50 dark:group-hover:text-zinc-300">
-            Schedule
-          </h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-            Check bus frequencies for peak and off-peak hours.
-          </p>
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          Full Schedule
         </Link>
-
         <Link
-          href="/about"
-          className="group rounded-lg border border-zinc-200 p-6 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+          href="/routes"
+          className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-stone-700 dark:hover:bg-stone-800"
         >
-          <h2 className="text-xl font-semibold text-zinc-900 group-hover:text-zinc-700 dark:text-zinc-50 dark:group-hover:text-zinc-300">
-            About
-          </h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-            Bus specs, lane rules, project background, and future plans.
-          </p>
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+          </svg>
+          Connecting Routes
         </Link>
       </div>
+
+      {/* System info summary */}
+      {systemInfo && (
+        <div className="mt-8 rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+          <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">System Info</h2>
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-4">
+            <div>
+              <p className="text-lg font-bold text-stone-900 dark:text-stone-50">{systemInfo.route_info.length_km} km</p>
+              <p className="text-xs text-stone-500 dark:text-stone-400">Route</p>
+            </div>
+            <div>
+              <p className="text-lg font-bold text-stone-900 dark:text-stone-50">{systemInfo.route_info.total_stations}</p>
+              <p className="text-xs text-stone-500 dark:text-stone-400">Stations</p>
+            </div>
+            <div>
+              <p className="text-lg font-bold text-stone-900 dark:text-stone-50">{systemInfo.fleet.total_buses}</p>
+              <p className="text-xs text-stone-500 dark:text-stone-400">Electric buses</p>
+            </div>
+            <div>
+              <p className="text-lg font-bold text-stone-900 dark:text-stone-50">{systemInfo.operating_hours.start}–{systemInfo.operating_hours.end}</p>
+              <p className="text-xs text-stone-500 dark:text-stone-400">Daily service</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
