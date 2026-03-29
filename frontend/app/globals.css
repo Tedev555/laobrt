@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #fafaf9;
   --foreground: #1c1917;
+}
+
+.dark {
+  --background: #1c1917;
+  --foreground: #e7e5e4;
 }
 
 @theme inline {
@@ -18,13 +25,6 @@
   --color-brt-gold-light: #FEF9C3;
   --color-brt-blue: #2563EB;
   --color-brt-blue-light: #EFF6FF;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1c1917;
-    --foreground: #e7e5e4;
-  }
 }
 
 body {
@@ -52,19 +52,17 @@ body {
   box-shadow: 0 0 0 1px #0C6B3E;
 }
 
-@media (prefers-color-scheme: dark) {
-  .form-input {
-    border-color: #a8a29e;
-    background: #44403c;
-    color: #fafaf9;
-  }
-  .form-input::placeholder {
-    color: #a8a29e;
-  }
-  .form-input:focus {
-    border-color: #34d399;
-    box-shadow: 0 0 0 1px #34d399;
-  }
+.dark .form-input {
+  border-color: #a8a29e;
+  background: #44403c;
+  color: #fafaf9;
+}
+.dark .form-input::placeholder {
+  color: #a8a29e;
+}
+.dark .form-input:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 1px #34d399;
 }
 
 /* Safe area for bottom nav on notched phones */

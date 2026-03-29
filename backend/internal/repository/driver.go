@@ -59,6 +59,20 @@ func (r *DriverRepository) UpdateAvailability(ctx context.Context, id int, isAva
 	return err
 }
 
+func (r *DriverRepository) ValidateStationIDs(ctx context.Context, ids []int) (bool, error) {
+	if len(ids) == 0 {
+		return true, nil
+	}
+	var count int
+	err := r.pool.QueryRow(ctx,
+		`SELECT COUNT(*) FROM stations WHERE id = ANY($1)`, ids).
+		Scan(&count)
+	if err != nil {
+		return false, err
+	}
+	return count == len(ids), nil
+}
+
 func (r *DriverRepository) CreateRoute(ctx context.Context, driverID int, origin, destination string, stationIDs []int) (*model.DriverRoute, error) {
 	tx, err := r.pool.Begin(ctx)
 	if err != nil {
@@ -102,44 +116,50 @@ func (r *DriverRepository) CreateRoute(ctx context.Context, driverID int, origin
 
 func (r *DriverRepository) GetRoutesByDriverID(ctx context.Context, driverID int) ([]model.DriverRoute, error) {
 	rows, err := r.pool.Query(ctx,
-		`SELECT id, driver_id, origin, destination FROM driver_routes WHERE driver_id = $1`, driverID)
+		`SELECT dr.id, dr.driver_id, dr.origin, dr.destination, drs.station_id, drs.station_order, s.name
+		 FROM driver_routes dr
+		 LEFT JOIN driver_route_stations drs ON drs.driver_route_id = dr.id
+		 LEFT JOIN stations s ON s.id = drs.station_id
+		 WHERE dr.driver_id = $1
+		 ORDER BY dr.id, drs.station_order`, driverID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
-	routes := make([]model.DriverRoute, 0)
+	routeMap := make(map[int]*model.DriverRoute)
 	for rows.Next() {
-		var route model.DriverRoute
-		if err := rows.Scan(&route.ID, &route.DriverID, &route.Origin, &route.Destination); err != nil {
+		var routeID, driverIDOut, stationOrder int
+		var origin, destination string
+		var stationID *int
+		var stationName *string
+
+		if err := rows.Scan(&routeID, &driverIDOut, &origin, &destination, &stationID, &stationOrder, &stationName); err != nil {
 			return nil, err
 		}
 
-		stationRows, err := r.pool.Query(ctx,
-			`SELECT drs.station_id, drs.station_order, s.name
-			 FROM driver_route_stations drs
-			 JOIN stations s ON s.id = drs.station_id
-			 WHERE drs.driver_route_id = $1
-			 ORDER BY drs.station_order`, route.ID)
-		if err != nil {
-			return nil, err
-		}
-
-		route.Stations = make([]model.RouteStation, 0)
-		for stationRows.Next() {
-			var rs model.RouteStation
-			if err := stationRows.Scan(&rs.StationID, &rs.StationOrder, &rs.StationName); err != nil {
-				stationRows.Close()
-				return nil, err
+		if _, ok := routeMap[routeID]; !ok {
+			routeMap[routeID] = &model.DriverRoute{
+				ID:          routeID,
+				DriverID:    driverIDOut,
+				Origin:      origin,
+				Destination: destination,
+				Stations:    make([]model.RouteStation, 0),
 			}
-			route.Stations = append(route.Stations, rs)
-		}
-		stationRows.Close()
-		if err := stationRows.Err(); err != nil {
-			return nil, err
 		}
 
-		routes = append(routes, route)
+		if stationID != nil && stationName != nil {
+			routeMap[routeID].Stations = append(routeMap[routeID].Stations, model.RouteStation{
+				StationID:    *stationID,
+				StationOrder: stationOrder,
+				StationName:  *stationName,
+			})
+		}
+	}
+
+	routes := make([]model.DriverRoute, 0, len(routeMap))
+	for _, route := range routeMap {
+		routes = append(routes, *route)
 	}
 	return routes, rows.Err()
 }

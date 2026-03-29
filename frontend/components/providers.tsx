@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 import { LanguageProvider, Locale } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
 
 export default function Providers({
   locale,
@@ -10,5 +11,9 @@ export default function Providers({
   locale: Locale;
   children: ReactNode;
 }) {
-  return <LanguageProvider initialLocale={locale}>{children}</LanguageProvider>;
+  return (
+    <ThemeProvider>
+      <LanguageProvider initialLocale={locale}>{children}</LanguageProvider>
+    </ThemeProvider>
+  );
 }
