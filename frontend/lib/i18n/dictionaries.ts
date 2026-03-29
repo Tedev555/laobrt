@@ -318,7 +318,7 @@ export const dictionaries = {
       requiredError: "This field is required",
       stationRequired: "Select at least one station",
       scheduleRequired: "Add at least one schedule",
-      days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const,
       submitting: "Submitting...",
       errorSubmitting: "Registration failed. Please try again.",
     },

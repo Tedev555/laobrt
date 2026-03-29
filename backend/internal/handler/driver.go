@@ -54,12 +54,16 @@ func (h *DriverHandler) Register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if req.AvailableSeats < 1 {
-		http.Error(w, "available_seats must be at least 1", http.StatusBadRequest)
+	if req.AvailableSeats < 1 || req.AvailableSeats > 10 {
+		http.Error(w, "available_seats must be between 1 and 10", http.StatusBadRequest)
 		return
 	}
 
-	existing, _ := h.repo.GetByPhone(r.Context(), req.Phone)
+	existing, err := h.repo.GetByPhone(r.Context(), req.Phone)
+	if err != nil {
+		http.Error(w, "failed to check existing driver", http.StatusInternalServerError)
+		return
+	}
 	if existing != nil {
 		http.Error(w, "a driver with this phone number already exists", http.StatusConflict)
 		return
@@ -128,6 +132,15 @@ func (h *DriverHandler) ToggleAvailability(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	if _, err := h.repo.GetByID(r.Context(), id); err != nil {
+		if err == pgx.ErrNoRows {
+			http.Error(w, "driver not found", http.StatusNotFound)
+			return
+		}
+		http.Error(w, "failed to fetch driver", http.StatusInternalServerError)
+		return
+	}
+
 	if err := h.repo.UpdateAvailability(r.Context(), id, req.IsAvailable); err != nil {
 		http.Error(w, "failed to update availability", http.StatusInternalServerError)
 		return
@@ -163,6 +176,16 @@ func (h *DriverHandler) CreateRoute(w http.ResponseWriter, r *http.Request) {
 
 	if len(req.StationIDs) == 0 {
 		http.Error(w, "at least one station is required", http.StatusBadRequest)
+		return
+	}
+
+	valid, err := h.repo.ValidateStationIDs(r.Context(), req.StationIDs)
+	if err != nil {
+		http.Error(w, "failed to validate stations", http.StatusInternalServerError)
+		return
+	}
+	if !valid {
+		http.Error(w, "one or more station IDs are invalid", http.StatusBadRequest)
 		return
 	}
 
